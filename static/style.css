@@ -700,3 +700,6 @@ body.initial-loading #cards:empty::before,body.initial-loading #cards:empty::aft
 .calroutine-name .routinedot{flex:none;width:11px;height:11px;border-radius:4px}
 .calroutine-count strong{white-space:nowrap;color:#a8d0ff;font-size:.9rem}
 @media(max-width:600px){.calroutine-list{grid-template-columns:1fr}.calroutine-count{padding:12px}}
+
+.controls .workout-unit{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-size:13px}
+.controls .workout-unit select{min-width:0;flex:0 0 auto}
