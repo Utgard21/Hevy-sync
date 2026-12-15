@@ -46,3 +46,25 @@ class ProgressFeatures(unittest.TestCase):
   s=app.stats(90)
   self.assertEqual(s['summary']['current_streak'],0)
   self.assertEqual(s['summary']['best_streak'],1)
+
+ def test_weight_display_metadata_uses_canonical_kilograms(self):
+  today=datetime.now(app.TZ).date()
+  for offset,weight,reps in [(3,20,10),(2,20,12),(1,22,10)]:
+   day=today-timedelta(days=offset)
+   start=datetime.combine(day,datetime.min.time(),tzinfo=app.TZ).replace(hour=8)
+   ident=f'weight-display-{offset}'
+   w={'id':ident,'title':'Push','start_time':start.isoformat(),
+      'end_time':(start+timedelta(hours=1)).isoformat(),'exercises':[
+       {'title':'Bench Press','sets':[{'type':'normal','weight_kg':weight,'reps':reps}]}]}
+   with app.db() as c:c.execute('INSERT INTO workouts VALUES (?,?,?)',(ident,'api',json.dumps(w)))
+  s=app.stats(30)
+  self.assertEqual(s['summary']['volume'],660)
+  by_kind={event['kind']:event for event in s['prs']}
+  self.assertEqual((by_kind['Rep PR']['value'],by_kind['Rep PR']['weight_kg']),(12,20))
+  self.assertEqual(by_kind['Weight PR']['weight_kg'],22)
+  self.assertEqual(s['same_weight'][0]['weight'],20)
+  strength=next(i for i in s['insights'] if 'estimated_1rm_kg' in i)
+  self.assertEqual(strength['estimated_1rm_kg'],s['records'][0]['e1rm'])
+  goal=next(a for a in s['achievements'] if 'volume_goal_kg' in a)
+  self.assertEqual(goal['volume_goal_kg'],10000)
+  self.assertFalse(goal['unlocked'])

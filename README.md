@@ -187,3 +187,10 @@ MIT License. See [LICENSE](LICENSE).
 ## Contributing
 
 Issues and pull requests are welcome. Please do not attach personal workout exports, API keys, passwords, or unredacted database files to public issues.
+
+### Workout display units
+
+Use **Workout weight** in the dashboard header to choose **kg** (default) or
+**lb**. The choice is saved in this browser and applies to workout loads,
+volume, records, charts, and printed monthly reports. Existing data,
+imports, backups, and body measurements keep their original units.

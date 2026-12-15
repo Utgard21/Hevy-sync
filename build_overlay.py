@@ -52,8 +52,8 @@ app_path.write_text(app, encoding='utf-8')
 ui = ui_path.read_text(encoding='utf-8')
 ui = patch_once(
     ui,
-    "r+'RM · '+num(w)+' kg'",
-    "'Best '+r+'-rep set · '+num(w)+' kg'",
+    "r+'RM · '+workoutWeight(w)",
+    "'Best '+r+'-rep set · '+workoutWeight(w)",
     'exact-rep record chip label',
 )
 ui_path.write_text(ui, encoding='utf-8')

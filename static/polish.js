@@ -39,8 +39,8 @@
       const row = text(box, 'div', '', 'session');
       const left = text(row, 'div', '');
       text(left, 'strong', (i + 1) + '. ' + x.name);
-      text(left, 'p', 'Best ' + num(x.best_weight) + ' kg · ' + num(x.volume) + ' kg volume');
-      text(row, 'span', 'e1RM ' + num(Math.max(Number(x.e1rm) || 0, Number(x.best_weight) || 0)) + ' kg');
+      text(left, 'p', 'Best ' + workoutWeight(x.best_weight) + ' · ' + workoutWeight(x.volume) + ' volume');
+      text(row, 'span', 'e1RM ' + workoutWeight(Math.max(Number(x.e1rm) || 0, Number(x.best_weight) || 0)));
     });
   }
 
@@ -166,7 +166,7 @@
       const row = text(box, 'div', '', 'session pr-grouped');
       const left = text(row, 'div', '');
       text(left, 'strong', group.exercise);
-      const details = group.events.map(pr => pr.kind + ': ' + num(pr.value) + ' ' + pr.unit).join(' · ');
+      const details = group.events.map(pr => pr.kind + ': ' + formatWorkoutPr(pr)).join(' · ');
       text(left, 'p', group.date + ' · ' + details);
       text(row, 'span', group.events.length === 1 ? 'PR' : group.events.length + ' PRs', 'pr-count');
     });
@@ -192,9 +192,9 @@
         e.sessions,
         e.sets,
         num(e.reps),
-        hasWeightedSets && Number(e.best_weight) > 0 ? num(e.best_weight) : '—',
-        hasWeightedSets && Number(e.e1rm) > 0 ? num(e.e1rm) : '—',
-        hasWeightedSets && Number(e.volume) > 0 ? num(e.volume) : '—'
+        hasWeightedSets && Number(e.best_weight) > 0 ? workoutNumber(e.best_weight) : '—',
+        hasWeightedSets && Number(e.e1rm) > 0 ? workoutNumber(e.e1rm) : '—',
+        hasWeightedSets && Number(e.volume) > 0 ? workoutNumber(e.volume) : '—'
       ];
       values.forEach(v => text(tr, 'td', v));
       tr.title = 'Last recorded: ' + (latest(e) || 'Unknown');
